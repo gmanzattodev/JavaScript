@@ -1,18 +1,23 @@
-const nome = "Giovani" // escopo Global esta fora de tudo
+function criarFavorito(nome) {
+  let favorito = false;
 
-function valor(){
-    const idade = 21 // escopo local só funciona dentro da funcao 
+  function favoritado() {
+    favorito = !favorito;
 
-    console.log(nome, idade)
+    if (favorito) {
+      console.log(`${nome} foi favoritado`);
+    } else {
+      console.log(`${nome} foi removido dos favoritos`);
+    }
+  }
+
+  return favoritado;
 }
-valor()
 
+const clicarCarros = criarFavorito("EsportCars");
+const clicarKombi = criarFavorito("Kombi");
 
-let numero = 21
-
-if(numero == 21){
-    let nome = "bloco" // escopo de bloco
-}
-
-console.log(nome)
-console.log(idade) // SyntaxError
+clicarCarros(); // EsportCars foi favoritado
+clicarCarros(); // EsportCars foi removido dos favoritos
+clicarKombi(); // Kombi foi favoritado
+clicarCarros(); // EsportCars foi favoritado
